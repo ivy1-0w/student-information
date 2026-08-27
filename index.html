@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fafafa;
+            margin: 0;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        #output {
+            width: 90%;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .student {
+            background: white;
+            border: 1px solid #ccc;
+            padding: 18px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .student h2 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .student p {
+            margin: 8px 0;
+        }
+
+        .intro,
+        .method {
+            margin-top: 12px;
+            padding: 10px;
+            border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Student Information</h1>
+
+    <div id="output"></div>
+
+    <script>
+        class Student {
+
+            constructor(studentId, name, course) {
+                this.studentId = studentId;
+                this.name = name;
+                this.course = course;
+                this.subjects = [];
+            }
+
+            displayInfo() {
+                return `
+                    <p><strong>Student ID:</strong> ${this.studentId}</p>
+                    <p><strong>Name:</strong> ${this.name}</p>
+                    <p><strong>Course:</strong> ${this.course}</p>
+                    <p><strong>Subjects:</strong> ${
+                        this.subjects.length > 0
+                            ? this.subjects.join(", ")
+                            : "No subjects"
+                    }</p>
+                `;
+            }
+
+            introduce() {
+                return "Hello! I am a student.";
+            }
+        }
+
+        class RegularStudent extends Student {
+
+            constructor(studentId, name, course, section) {
+                super(studentId, name, course);
+                this.section = section;
+            }
+
+            displayInfo() {
+                return `
+                    <h2>Regular Student</h2>
+                    ${super.displayInfo()}
+                    <p><strong>Section:</strong> ${this.section}</p>
+                `;
+            }
+
+            introduce() {
+                return `Hello! I am ${this.name}. I am a Regular Student.`;
+            }
+
+            printStudentAndSection() {
+                return `Student Name: ${this.name} | Section: ${this.section}`;
+            }
+        }
+
+        class IrregularStudent extends Student {
+
+            constructor(studentId, name, course, reason) {
+                super(studentId, name, course);
+                this.reason = reason;
+            }
+
+            displayInfo() {
+                return `
+                    <h2>Irregular Student</h2>
+                    ${super.displayInfo()}
+                    <p><strong>Reason:</strong> ${this.reason}</p>
+                `;
+            }
+
+            introduce() {
+                return `Hello! I am ${this.name}. I am an Irregular Student.`;
+            }
+
+            printStudentAndSection() {
+                return `Student Name: ${this.name} | Section: Not Applicable`;
+            }
+        }
+
+        class HonorsStudent extends Student {
+
+            constructor(studentId, name, course, gwa, award, section) {
+                super(studentId, name, course);
+                this.gwa = gwa;
+                this.award = award;
+                this.section = section;
+            }
+
+            displayInfo() {
+                return `
+                    <h2>Honors Student</h2>
+                    ${super.displayInfo()}
+                    <p><strong>GWA:</strong> ${this.gwa}</p>
+                    <p><strong>Award:</strong> ${this.award}</p>
+                    <p><strong>Section:</strong> ${this.section}</p>
+                `;
+            }
+
+            introduce() {
+                return `Hello! I am ${this.name}. I am an Honors Student.`;
+            }
+
+            printStudentAndSection() {
+                return `Student Name: ${this.name} | Section: ${this.section}`;
+            }
+        }
+
+        let student1 = new RegularStudent(
+            "2026001",
+            "Juan Dela Cruz",
+            "BS Information Technology",
+            "BSIT-2A"
+        );
+
+        let student2 = new IrregularStudent(
+            "2026002",
+            "Maria Santos",
+            "BS Information Technology",
+           "Failed prerequisite subject"
+        );
+
+        let student3 = new HonorsStudent(
+            "2026003",
+            "Pedro Reyes",
+            "BS Information Technology",
+            "1.25",
+            "Dean's Lister",
+            "BSIT-3A"
+        );
+
+        student1.subjects = [
+            "Integrative Programming",
+            "Database Management",
+            "Web Development"
+        ];
+
+        student2.subjects = [
+            "Database Management",
+            "Networking"
+        ];
+
+        student3.subjects = [
+            "Integrative Programming",
+            "Advanced Mobile Programming",
+            "Human Computer Interaction"
+        ];
+
+        student1.contactNumber = "09123456789";
+
+        student1.course = "BSIT";
+
+        student2.contactNumber = "09987654321";
+
+        delete student2.contactNumber;
+
+        const {
+            name,
+            course,
+            studentId
+        } = student1;
+
+        const {
+            name: studentName,
+            course: studentCourse,
+            studentId: idNumber
+        } = student1;
+
+        let students = [
+            student1,
+            student2,
+            student3
+        ];
+
+        let output = document.getElementById("output");
+
+        for (let student of students) {
+            output.innerHTML += `
+                <div class="student">
+                    ${student.displayInfo()}
+
+                    <div class="intro">
+                        <strong>Introduction:</strong>
+                        ${student.introduce()}
+                    </div>
+
+                    <div class="method">
+                        <strong>Method:</strong>
+                        ${student.printStudentAndSection()}
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+
+</body>
+</html>
